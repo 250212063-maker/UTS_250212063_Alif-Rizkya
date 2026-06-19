@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER SHIELD - Lab Siber</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* CSS Khusus Penyelaras Biar Sejajar Sesuai Template Lu */
+        .dashboard-box {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 25px;
+        }
+        /* Wadah Box Kiri untuk Visual */
+        .graph-container {
+            background-color: #ffffff;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            height: 220px; /* Menjaga tinggi box tetap ideal */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Biar gambar ga luber keluar border */
+        }
+        .badge-pill-custom {
+            background-color: #ffffff;
+            border: 1px solid #ced4da;
+            color: #495057;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .badge-pill-custom.active {
+            background-color: #f0f4f8;
+            border-color: #0d6efd;
+            color: #0d6efd;
+        }
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #212529;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+        /* Pembungkus Kartu Kursus Supaya Sejajar Tinggi Box-nya */
+        .equal-height-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+        /* Tombol Custom Garis Hitam Minimalis */
+        .btn-kursus-custom {
+            background-color: #ffffff;
+            border: 1px solid #212529;
+            color: #212529;
+            font-weight: 700;
+            font-size: 0.85rem;
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            text-align: center;
+            display: block;
+            text-decoration: none;
+        }
+        .btn-kursus-custom:hover {
+            background-color: #212529;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg py-3">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand" href="index.html">
+                    <i class="bi bi-shield-fill text-primary"></i> CYBER SHIELD
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <div class="navbar-nav ms-auto d-flex gap-2">
+                        <a class="nav-link-custom" href="index.html">[ Beranda ]</a>
+                        <a class="nav-link-custom" href="layanan.html">[ Layanan ]</a>
+                        <a class="nav-link-custom active" href="lab-siber.html">[ Lab Siber ]</a>
+                        <a class="nav-link-custom" href="kontak.html">[ Kontak ]</a>
+                        <a class="nav-link-custom text-dark" href="#" id="btnLogout">[ KELUAR ]</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid px-4 mt-3">
+        <div class="custom-card p-4">
+            
+            <div class="custom-breadcrumb mb-2" style="font-size: 0.85rem;">
+                <i class="bi bi-house-door-fill text-danger"></i> / Lab Siber
+            </div>
+
+            <h1 class="h3 fw-bold mb-4 text-dark">LAB SIBER - Pusat Pelatihan & Edukasi Keamanan</h1>
+
+            <div class="dashboard-box mb-4">
+                <div class="row g-4 align-items-center">
+                    
+                    <div class="col-md-7">
+                        <div id="content-cybber" class="graph-container">
+                            <img src="grafik.PNG" alt="Grafik Hub Dashboard" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+
+                        <div id="content-perangkat" class="graph-container p-4 d-none" style="background-color: #f8f9fa; flex-direction: column; align-items: stretch; justify-content: start;">
+                            <div class="text-muted text-center mb-3" style="font-weight: 500; font-size: 0.9rem;">
+                                [ Hardware & Infrastructure Lab Status ]
+                            </div>
+                            <div class="w-100" style="font-size: 0.9rem;">
+                                <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                                    <span><i class="bi bi-cpu-fill text-danger me-2"></i> Next-Gen Firewall (FortiGate)</span>
+                                    <span class="badge bg-success" style="background-color: #198754 !important;">ONLINE</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                                    <span><i class="bi bi-hdd-network-fill text-primary me-2"></i> SIEM Server Log Analyzer</span>
+                                    <span class="badge bg-success" style="background-color: #198754 !important;">ACTIVE</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center py-2">
+                                    <span><i class="bi bi-shield-lock-fill text-warning me-2"></i> Hardware Security Module (HSM)</span>
+                                    <span class="badge bg-success" style="background-color: #198754 !important;">SECURE</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5">
+                        <div class="d-flex gap-2 mb-3">
+                            <button id="btn-tab-cybber" class="badge-pill-custom active" onclick="switchLabTab('cybber')">Cybber Tool</button>
+                            <button id="btn-tab-perangkat" class="badge-pill-custom" onclick="switchLabTab('perangkat')">Perangkat Lab</button>
+                        </div>
+
+                        <div id="text-wrapper-cybber">
+                            <h2 class="h4 fw-bold mb-3" style="line-height: 1.3; color: #212529;">
+                                Latih Karyawan Anda Menghadapi Phishing.
+                            </h2>
+                            <div class="row g-2 mt-2">
+                                <div class="col-6">
+                                    <div class="stat-number">95%</div>
+                                    <div class="stat-label mt-1">Deteksi Sukses</div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat-number">800+</div>
+                                    <div class="stat-label mt-1">Peserta Terlatih</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="text-wrapper-perangkat" class="d-none">
+                            <h2 class="h4 fw-bold mb-3" style="line-height: 1.3; color: #212529;">
+                                Infrastruktur Lab Standar Industri Global.
+                            </h2>
+                            <div class="row g-2 mt-2">
+                                <div class="col-6">
+                                    <div class="stat-number">99.9%</div>
+                                    <div class="stat-label mt-1">Waktu Aktif Lab</div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat-number">12 Unit</div>
+                                    <div class="stat-label mt-1">Perangkat Utama</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <h2 class="h5 fw-bold mb-3 mt-4 text-dark">Kursus & Modul Pilihan</h2>
+            <div class="row g-3">
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="custom-card p-3 equal-height-wrapper">
+                        <div>
+                            <div class="card-title-custom mb-2" style="font-size: 0.95rem; font-weight: 700; color: #212529;">
+                                <i class="bi bi-person-fill-lock text-primary me-1"></i> Pencegahan Rekayasa Sosial
+                            </div>
+                            <hr class="my-2" style="color: #dee2e6;">
+                            <ul class="ps-3 mb-4 text-muted" style="font-size: 0.85rem; line-height: 1.8;">
+                                <li>Teknik Pengenalan Ancaman</li>
+                                <li>Simulasi Telepon/Email Palsu</li>
+                                <li>Daftar Periksa Mandiri Karyawan</li>
+                            </ul>
+                        </div>
+                        <button type="button" class="btn-kursus-custom" onclick="window.location.href='kursus-rekayasa-sosial.html'">
+                            [ Ikuti Kursus ]
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="custom-card p-3 equal-height-wrapper">
+                        <div>
+                            <div class="card-title-custom mb-2" style="font-size: 0.95rem; font-weight: 700; color: #212529;">
+                                <i class="bi bi-phone-vibrate text-primary me-1"></i> Keamanan Perangkat Seluler
+                            </div>
+                            <hr class="my-2" style="color: #dee2e6;">
+                            <ul class="ps-3 mb-4 text-muted" style="font-size: 0.85rem; line-height: 1.8;">
+                                <li>Proteksi & Manajemen Perangkat</li>
+                                <li>Kebijakan Penggunaan Aman</li>
+                                <li>Keamanan Aplikasi</li>
+                            </ul>
+                        </div>
+                        <button type="button" class="btn-kursus-custom" onclick="window.location.href='kursus-perangkat-seluler.html'">
+                            [ Ikuti Kursus ]
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-12">
+                    <div class="custom-card p-3 equal-height-wrapper">
+                        <div>
+                            <div class="card-title-custom mb-2" style="font-size: 0.95rem; font-weight: 700; color: #212529;">
+                                <i class="bi bi-file-earmark-text text-primary me-1"></i> Kepatuhan & Peraturan (UU Perlindungan Data)
+                            </div>
+                            <hr class="my-2" style="color: #dee2e6;">
+                            <ul class="ps-3 mb-4 text-muted" style="font-size: 0.85rem; line-height: 1.8;">
+                                <li>Audit internal Sederhana</li>
+                                <li>Pelatihan Tim Kepatuhan</li>
+                                <li>Penyusunan Kebijakan Keamanan</li>
+                            </ul>
+                        </div>
+                        <button type="button" class="btn-kursus-custom" onclick="window.location.href='kursus-kepatuhan.html'">
+                            [ Ikuti Kursus ]
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer mt-auto py-3">
+        <div class="container-fluid px-4">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0" style="font-size: 0.85rem;">
+                    @ 2026 Alif Rizkya Cyber – Hak Cipta Dilindungi
+                </div>
+                <div class="col-md-6 text-center text-md-end footer-icons">
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        function switchLabTab(target) {
+            const btnCybber = document.getElementById('btn-tab-cybber');
+            const btnPerangkat = document.getElementById('btn-tab-perangkat');
+            const contentCybber = document.getElementById('content-cybber');
+            const contentPerangkat = document.getElementById('content-perangkat');
+            const textCybber = document.getElementById('text-wrapper-cybber');
+            const textPerangkat = document.getElementById('text-wrapper-perangkat');
+
+            if(target === 'cybber') {
+                btnCybber.classList.add('active');
+                btnPerangkat.classList.remove('active');
+                contentCybber.classList.remove('d-none');
+                contentPerangkat.classList.add('d-none');
+                textCybber.classList.remove('d-none');
+                textPerangkat.classList.add('d-none');
+            } else {
+                btnPerangkat.classList.add('active');
+                btnCybber.classList.remove('active');
+                contentPerangkat.classList.remove('d-none');
+                contentCybber.classList.add('d-none');
+                textPerangkat.classList.remove('d-none');
+                textCybber.classList.add('d-none');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alif Cyber - Beranda</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg py-3">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand" href="index.html">
+                    <i class="bi bi-shield-fill text-primary"></i> Alif Cyber
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <div class="navbar-nav ms-auto d-flex gap-2 mt-3 mt-lg-0">
+                        <a class="nav-link-custom active" href="index.html">[ Beranda ]</a>
+                        <a class="nav-link-custom" href="layanan.html">[ Layanan ]</a>
+                        <a class="nav-link-custom" href="lab-siber.html">[ Lab Siber ]</a>
+                        <a class="nav-link-custom" href="kontak.html">[ Kontak ]</a>
+                        <a class="nav-link-custom text-danger" href="#" id="btnLogout">[ KELUAR ]</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container-fluid px-4 mt-4">
+        <div class="row">
+            
+            <aside class="col-lg-3 col-md-4">
+                <div class="custom-card">
+                    <div class="card-title-custom">Pusat Kendali</div>
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="username" placeholder="Nama Pengguna (ID Audit)" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="password" class="form-control" id="password" placeholder="Kata Sandi" required>
+                        </div>
+                        <button type="submit" class="btn btn-gray">MASUK</button>
+                    </form>
+                </div>
+
+                <div class="custom-card">
+                    <div class="card-title-custom">Lapor Insiden</div>
+                    <form id="incidentForm">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="companyName" placeholder="Nama Perusahaan" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" id="contactEmail" placeholder="Email Kontak" required>
+                        </div>
+                        <button type="submit" class="btn btn-gray">Daftar Insiden Baru</button>
+                    </form>
+                </div>
+            </aside>
+
+            <section class="col-lg-9 col-md-8">
+                <div class="custom-breadcrumb">
+                    <i class="bi bi-house-door-fill text-danger"></i> / Beranda Halaman
+                </div>
+
+                <div class="hero-box mb-4">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h1 class="hero-title mb-3">LINDUNG ASET DIGITAL ANDA DARI ANCAMAN SIBER</h1>
+                            <p class="text-muted mb-4">Konsultan Keamanan Terpadu untuk Perusahaan Anda.</p>
+                            <div class="d-flex gap-2">
+                                <button class="nav-link-custom px-3 py-2" id="btnAudit">[ Mulai Audit ]</button>
+                                <button class="nav-link-custom px-3 py-2" id="btnKonsultasi">[ Konsultasi Gratis ]</button>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mt-3 mt-lg-0 text-lg-end">
+                            <div class="status-badge d-inline-block text-start">
+                                <div class="fw-bold"><i class="bi bi-shield-check text-primary"></i> Pemantauan Ancaman Waktu Nyata:</div>
+                                <div class="text-success fw-bold mt-1">AKTIF</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="feature-box">
+                            <div class="feature-title mb-2"><i class="bi bi-search text-primary"></i> Penilaian Kerentanan</div>
+                            <small class="text-muted d-block mb-3">Penilaian Kerentanan</small>
+                            <ul class="ps-3 mb-0" style="font-size: 0.9rem;">
+                                <li class="mb-1">Audit Jaringan Mendalam</li>
+                                <li class="mb-1">Pengujian Penetrasi (Ethical Hacking)</li>
+                                <li>Laporan Legal & Rekomendasi</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="feature-box">
+                            <div class="feature-title mb-2"><i class="bi bi-lock-fill text-warning"></i> Network Encryption</div>
+                            <small class="text-muted d-block mb-3">Enkripsi Jaringan</small>
+                            <ul class="ps-3 mb-0" style="font-size: 0.9rem;">
+                                <li class="mb-1">Enkripsi End-to-End</li>
+                                <li class="mb-1">VPN Perusahaan</li>
+                                <li>Transfer Data Aman</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-12">
+                        <div class="feature-box">
+                            <div class="feature-title mb-2"><i class="bi bi-bricks text-danger"></i> Layanan Firewall Terkelola</div>
+                            <ul class="ps-3 mb-0 mt-4" style="font-size: 0.9rem;">
+                                <li class="mb-1">Pemantauan 24/7</li>
+                                <li class="mb-1">Blokir Malware & Ransomware</li>
+                                <li>Akses Jarak Jauh Aman</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer mt-auto">
+        <div class="container-fluid px-4">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    @ 2026 Alif Rizkya Cyber – Hak Cipta Dilindungi
+                </div>
+                <div class="col-md-6 text-center text-md-end footer-icons">
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
